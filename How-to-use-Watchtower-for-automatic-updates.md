@@ -31,3 +31,7 @@ If the image is pulled from a private registry then you have to add the credenti
 The polling interval is specified in seconds, the default value is `86400`, that's 24 hours. The example above
 sets it to 1 hour.
 
+To run the update once:
+```shell
+docker compose exec watchtower /watchtower -R
+```
