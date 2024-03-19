@@ -28,7 +28,7 @@ The `-sS` option is trimming the output down to only the actual JSON response.
 
 `wget` request:
 ```shell
-wget -O- -q --post-data '' http://127.0.0.1:8338/quilibrium.node.node.pb.NodeService/GetNodeInfo | jq
+wget -O- -q --method POST http://127.0.0.1:8338/quilibrium.node.node.pb.NodeService/GetNodeInfo | jq
 ```
 
 The `-O-` option directs the output to the console, and `-q` trims the output.
