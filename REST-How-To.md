@@ -14,21 +14,49 @@ Refer to the `NodeService` service description in [node/protobufs/node.proto](ht
 
 ## GetNodeInfo
 
-`curl` request:
+`curl` call:
 ```shell
 curl -X POST http://127.0.0.1:8338/quilibrium.node.node.pb.NodeService/GetNodeInfo
 ```
 
-`curl` request with response piped through `jq`:
+`curl` call with response piped through `jq`:
 ```shell
 curl -sS -X POST http://127.0.0.1:8338/quilibrium.node.node.pb.NodeService/GetNodeInfo | jq
 ```
 
 The `-sS` option is trimming the output down to only the actual JSON response.
 
-`wget` request:
+`wget` call:
 ```shell
 wget -O- -q --method POST http://127.0.0.1:8338/quilibrium.node.node.pb.NodeService/GetNodeInfo | jq
 ```
 
 The `-O-` option directs the output to the console, and `-q` trims the output.
+
+## GetFrameInfo
+
+> [!WARNING]
+> Work in progress, this is not fully working yet.
+
+`curl` call:
+```shell
+curl -sS -X POST -H 'Content-Type: application/json' -d '{"filter":"", "frame_number":"5600", "selector":""}' http://127.0.0.1:8338/quilibrium.node.node.pb.NodeService/GetFrameInfo | jq
+```
+
+Currently returns an error:
+```json
+{
+  "code": 2,
+  "message": "get frame info: item not found",
+  "details": []
+}
+```
+
+`wget` call:
+```shell
+wget --method=POST --body-data='{"filter":"", "frame_number":"5600", "selector":""}' --header='Content-Type: application/json' http://127.0.0.1:8338/quilibrium.node.node.pb.NodeService/GetFrameInfo
+```
+
+Currently ends in a 500 error.
+
+
