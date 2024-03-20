@@ -9,6 +9,7 @@ services:
 
   watchtower:
     image: containrrr/watchtower
+    restart: unless-stopped
     labels:
       - "com.centurylinklabs.watchtower.enable=false"
     environment:
