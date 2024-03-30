@@ -7,6 +7,12 @@ https://github.com/fullstorydev/grpcurl
 
 See the [Installation](https://github.com/fullstorydev/grpcurl?tab=readme-ov-file#installation) section on how to install. If you already have golang installed then probably best is to use the `go install` command, see the [From Source](https://github.com/fullstorydev/grpcurl?tab=readme-ov-file#from-source) subsection.
 
+### Use `grpcurl` from Docker container
+
+The Docker image has `grpcurl` installed, you can use that instance through `docker exec`, for example:
+```shell
+docker compose exec node grpcurl -plaintext localhost:8337 quilibrium.node.node.pb.NodeService.GetNodeInfo | jq
+```
 
 ## List Services
 
